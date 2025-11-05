@@ -1,50 +1,79 @@
-# Welcome to your Expo app 👋
+# QR Generator (Expo + Expo Router) by timothy
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Simple, production-ready QR code generator built with Expo, Expo Router, and TypeScript.
 
-## Get started
+The app generates a unique alphanumeric code on demand, displays it, and renders a QR code. You can quickly copy the code or share it using the native Share sheet. Works on both Android and iOS.
+
+## Overview
+
+- Home screen shows the current code and its QR representation
+- Generate a new code using a base36 timestamp plus random uppercase characters
+- Copy to clipboard (Expo Clipboard)
+- Share via the native Share API
+
+## Tech Stack
+
+- React Native + Expo Router (TypeScript)
+- `react-native-qrcode-svg` for QR rendering
+- `react-native-svg` (Expo-managed)
+- `expo-clipboard` for copy functionality
+
+## Installation
 
 1. Install dependencies
 
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2. Install required libraries
 
-## Learn more
+```bash
+npx expo install react-native-svg
+npm install react-native-qrcode-svg
+npx expo install expo-clipboard expo-file-system expo-media-library
+npm install expo-sharing
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+3. Start the app
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start
+```
 
-## Join the community
+Open on a device or simulator via the CLI prompts.
 
-Join our community of developers creating universal apps.
+## Project Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+app/
+  _layout.tsx      # Expo Router stack
+  index.tsx        # Home screen with QR code
+utils/
+  generateCode.ts  # Unique code generator utility
+```
+
+## How It Works
+
+- The function `generateUniqueCode` in `utils/generateCode.ts` creates codes like `kfs28c-4FJ92A` by combining a base36 timestamp (lowercase) with 6 random uppercase alphanumeric characters.
+- The home screen (`app/index.tsx`) stores the code in React state and renders it with `react-native-qrcode-svg`.
+- You can optionally enter a link; if provided, the QR encodes the link instead of the generated code.
+- Buttons allow generating a new code, copying to clipboard, sharing the code, and downloading the QR as an image.
+
+## Scanning the QR Code
+
+- Use your device camera or any QR scanner app to scan the QR on screen.
+- The scanned content will be the generated alphanumeric code (e.g., `kfs28c-4FJ92A`).
+
+## Optional Enhancements
+
+- Persist a history of generated codes (e.g., `AsyncStorage`) and show a history screen
+- Export QR as an image and save/share the image
+- Add haptics feedback on button actions
+- Theme switching (light/dark) synchronized with system appearance
+- Add validation and error toasts for share/copy failures
+
+## Notes
+
+- This project uses TypeScript exclusively and is compatible with Android and iOS.
+- Ensure the correct `react-native-svg` version is installed via `expo install`.
